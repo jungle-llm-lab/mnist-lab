@@ -23,7 +23,7 @@ class ReLU:
     def __init__(self):
         self.mask = None
 
-    def forward(self, x):
+    def forward(self, x: np.ndarray):
         """
         Args:
             x: 임의 shape의 입력 배열
@@ -34,8 +34,11 @@ class ReLU:
         주의: 입력 배열 x를 직접 수정하지 마세요. 복사한 배열을 수정해 반환합니다.
         """
         # TODO 1: x <= 0 인 위치를 self.mask에 저장하세요. (backward에서 사용합니다)
+        self.mask = (x <= 0)
         # TODO 2: x를 복사한 뒤 mask 위치를 0으로 만들어 반환하세요.
-        raise NotImplementedError("ReLU.forward를 구현하세요.")
+        x_copy = np.copy(x)
+        x_copy[self.mask] = 0
+        return x_copy
 
     def backward(self, dout):
         """
@@ -48,4 +51,6 @@ class ReLU:
         생각해 볼 점: 왜 forward의 mask를 그대로 재사용할 수 있을까요?
         """
         # TODO: forward에서 저장한 self.mask를 이용해 gradient가 흐를 위치만 남기세요.
-        raise NotImplementedError("ReLU.backward를 구현하세요.")
+        dout_masked = np.copy(dout)
+        dout_masked[self.mask] = 0
+        return dout_masked
